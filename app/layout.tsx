@@ -114,6 +114,7 @@ export default function RootLayout({
             </div>
           </div>
         </noscript>
+        <script defer src="/eor.js" />
       </body>
     </html>
   );

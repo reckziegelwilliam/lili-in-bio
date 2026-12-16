@@ -28,6 +28,9 @@ export function trackEvent(
   eventName: string,
   options?: { props?: Record<string, string> },
 ): void {
+  if (eventName === 'Link click' && typeof window !== 'undefined') {
+    window.dispatchEvent(new Event('eor:activation'));
+  }
   ensureInit().then((track) => {
     if (track) {
       track(eventName, options ?? {});
